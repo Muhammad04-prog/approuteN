@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+
 // URL: /contact
 // This file was empty in the original project — here it's filled in
 // with a simple static page (no form logic yet, just markup).
+
+// Contact sahifasi uchun maxsus metadata
+export const metadata: Metadata = {
+  title: "Contact | My App",
+  description: "Get in touch with us — reach out at hello@example.com.",
+};
+
 export default function ContactPage() {
   return (
     <div className="py-28 md:py-36 px-6 text-center">

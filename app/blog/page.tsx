@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+
 // URL: /blog
 // This page is rendered INSIDE app/blog/layout.tsx, which is why it
 // shows up next to the "Blog Categories" sidebar automatically.
+
+// Blog sahifasi uchun maxsus metadata
+export const metadata: Metadata = {
+  title: "Blog | My App",
+  description: "Read our latest blog posts about Next.js, React, and web development.",
+};
+
 const posts = [
   { id: 1, title: "Getting started with Next.js" },
   { id: 2, title: "Understanding the App Router" },

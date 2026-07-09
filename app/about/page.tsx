@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
+
 // The folder name "about" becomes the URL segment: yoursite.com/about
 // Next.js looks inside this folder for a "page.tsx" file to render.
+
+// About sahifasi uchun maxsus metadata
+export const metadata: Metadata = {
+  title: "About | My App",
+  description: "Learn about this Next.js practice project — routing, nested layouts, and dynamic segments.",
+};
+
 export default function AboutPage() {
   return (
     <div className="py-28 md:py-36 px-6 text-center">

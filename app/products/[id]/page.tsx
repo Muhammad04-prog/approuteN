@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 // The folder name "[id]" (with square brackets) makes this a DYNAMIC
 // route. Whatever comes after /products/ in the URL becomes "id".
 // Example: /products/42  ->  id = "42"
@@ -7,6 +9,17 @@
 // typing params directly as { id: string } instead of Promise<{ id: string }>.
 interface PageProps {
   params: Promise<{ id: string }>;
+}
+
+// Dynamic sahifalar uchun generateMetadata funksiyasi ishlatiladi.
+// Bu funksiya har bir product ID ga qarab ALOHIDA metadata yaratadi.
+// Masalan: /products/1 -> title: "Product 1 | My App"
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  return {
+    title: `Product ${id} | My App`,
+    description: `Details and information about product ${id}.`,
+  };
 }
 
 export default async function ProductPage({ params }: PageProps) {

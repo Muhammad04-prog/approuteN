@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
+
 // app/page.tsx maps to the "/" route (the homepage).
 // This file is a special name — Next.js always looks for "page.tsx"
 // inside a folder to know what to render for that route.
+
+// Har bir sahifada o'ziga xos metadata bo'lishi mumkin.
+// Bu layout.tsx dagi default metadatani OVERRIDE qiladi.
+export const metadata: Metadata = {
+  title: "Home | My App",
+  description: "Welcome to My App — a Next.js practice project for learning routing and layouts.",
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col items-center justify-center py-28 md:py-36 px-6 text-center">

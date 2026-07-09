@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 // URL: /products
 // A simple fake product list. Each product links to /products/[id],
 // which is a DYNAMIC route (see the [id] folder next to this file).
+
+// Products sahifasi uchun maxsus metadata
+export const metadata: Metadata = {
+  title: "Products | My App",
+  description: "Browse our collection of products — T-Shirts, Sneakers, Backpacks and more.",
+};
+
 const products = [
   { id: "1", name: "T-Shirt" },
   { id: "2", name: "Sneakers" },
