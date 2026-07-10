@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
 const BASE_URL = "https://to-dos-api.softclub.tj";
 
 async function proxy(request: NextRequest, ctx: { params: Promise<{ slug: string[] }> }) {
@@ -70,6 +72,7 @@ async function proxy(request: NextRequest, ctx: { params: Promise<{ slug: string
       headers: resHeaders,
     });
   } catch (error: any) {
+    console.error("PROXY ERROR:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
