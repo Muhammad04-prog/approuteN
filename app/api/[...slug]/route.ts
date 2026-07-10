@@ -27,7 +27,14 @@ async function proxy(request: NextRequest, ctx: { params: Promise<{ slug: string
   // Prepare headers
   const headers = new Headers();
   request.headers.forEach((value, key) => {
-    if (key !== "host" && key !== "content-length") {
+    const k = key.toLowerCase();
+    if (
+      k !== "host" &&
+      k !== "content-length" &&
+      k !== "connection" &&
+      k !== "accept-encoding" &&
+      k !== "cookie"
+    ) {
       headers.set(key, value);
     }
   });
@@ -52,13 +59,7 @@ async function proxy(request: NextRequest, ctx: { params: Promise<{ slug: string
       redirect: "manual",
     });
 
-    const resContentType = response.headers.get("content-type") || "";
-    let resBody: any;
-    if (resContentType.includes("application/json")) {
-      resBody = JSON.stringify(await response.json());
-    } else {
-      resBody = await response.text();
-    }
+    const resBody = await response.text();
 
     const resHeaders = new Headers();
     response.headers.forEach((value, key) => {
